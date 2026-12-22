@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Una sorpresa para ti ♡</title>
+<style>
+:root{--cream:#faf5eb;--blue:#163e49;--sea:#207b91;--rose:#ab4651;--muted:#71695e;--border:#dfd3bf}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--blue);font-family:Georgia,serif;background:radial-gradient(at 0% 0%,#f0d7b4,transparent 40%),radial-gradient(at 100% 100%,#c9e6df,transparent 45%),var(--cream);min-height:100vh;overflow-x:hidden}
+.container{width:min(850px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--border);font:11px Arial,sans-serif;letter-spacing:2px}
+.heart{color:var(--rose);font-size:30px}
+.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 0}
+.label{font:bold 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;color:var(--rose)}
+h1{font-weight:normal;font-size:clamp(55px,11vw,95px);line-height:1;letter-spacing:-4px;margin:22px 0}
+h1 em{color:var(--sea)}
+.description{max-width:470px;font-size:20px;line-height:1.65;color:var(--muted);margin:0 auto 30px}
+.sun{width:70px;height:70px;background:#eec46b;border-radius:50%;display:grid;place-items:center;color:white;font-size:30px;box-shadow:0 0 0 12px #eec46b30;margin-bottom:35px}
+.envelope{width:210px;height:140px;background:#c4dbd4;position:relative;margin:10px 0 35px;transform:rotate(-5deg);box-shadow:0 15px 25px #163e4920;border-radius:5px;animation:floating 3s ease-in-out infinite}
+.envelope::before{content:'';position:absolute;inset:0;background:#e8f0e2;clip-path:polygon(0 0,100% 0,50% 65%)}
+.seal{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:white;background:var(--rose);font-size:25px}
+button{border:none;border-radius:30px;padding:18px 30px;background:var(--blue);color:white;cursor:pointer;font:bold 13px Arial,sans-serif;letter-spacing:1px;box-shadow:0 5px 0 #0b2b35;transition:transform .2s}
+button:hover{transform:translateY(-4px)}button:active{transform:translateY(3px)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:5px}
+.hint{font-style:italic;color:var(--muted);margin-top:20px}
+.reveal{text-align:center;padding:55px 0;animation:appear .8s ease both}
+.postcard{background:#e3ecdc;border-radius:12px;padding:45px 28px;overflow:hidden;position:relative;isolation:isolate;text-align:left;box-shadow:0 15px 50px #163e4915;margin:35px 0 50px}
+.postcard::before{content:'';position:absolute;width:210px;height:210px;border-radius:50%;top:-35px;right:-25px;background:#eec46b;z-index:-1}
+.postcard::after{content:'';position:absolute;background:#a5c9c2;width:130%;height:130px;left:-15%;bottom:-65px;border-radius:50%;z-index:-1}
+.postcard h2{font-size:clamp(45px,10vw,80px);font-weight:normal;letter-spacing:-3px;line-height:1;margin:25px 0 15px}
+.postcard p{font-size:19px;font-style:italic}
+.ticket{display:flex;margin:23px auto 50px;background:#fffdf6;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 15px 50px #163e4915;text-align:left}
+.ticket-main{flex:1;padding:30px 24px;min-width:0}
+.musical{font:900 clamp(43px,9vw,76px)/.95 Arial,sans-serif;color:var(--sea);letter-spacing:-4px;margin:18px 0}
+.musical span{color:#d69842}
+.ticket-main p{color:var(--muted);line-height:1.5}
+.ticket-info{display:flex;gap:25px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:18px;margin-top:22px}
+.ticket-info small{display:block;font:10px Arial,sans-serif;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
+.stub{width:125px;background:#e6f0eb;border-left:2px dashed #b6c8c0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:bold 11px Arial,sans-serif;gap:13px}
+.barcode{width:60px;height:35px;background:repeating-linear-gradient(90deg,var(--blue) 0 2px,transparent 2px 4px,var(--blue) 4px 7px,transparent 7px 10px)}
+.plan-title{font-size:34px;font-weight:normal}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.plan{padding:25px 18px;background:#fffdf6;border-radius:10px;border:1px solid var(--border)}
+.plan .emoji{font-size:32px}
+.plan h3{font-weight:normal;font-size:21px}
+.plan p{color:var(--muted);line-height:1.5}
+.letter{margin:50px auto 0;max-width:550px;border-top:1px solid var(--border);padding-top:35px}
+.letter blockquote{font-size:25px;font-style:italic;line-height:1.5;margin:20px 10px}
+.confetti{position:fixed;top:-30px;pointer-events:none;z-index:20;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(400deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floating{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(-5deg)}}
+@media(max-width:550px){.plans{grid-template-columns:1fr}.stub{width:80px}.ticket-main{padding:23px 15px}.ticket-info{gap:15px}.barcode{width:45px}.description{font-size:18px}.cover{min-height:83vh}header{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="container">
+<header><span>DE MÍ, PARA TI</span><span class="heart">♡</span><span>CON MUCHO AMOR</span></header>
+<section class="cover" id="cover">
+<div class="sun">✦</div>
+<span class="label">Tengo algo que contarte</span>
+<h1>Tenemos una <em>cita.</em></h1>
+<p class="description">Esta vez, mi regalo no cabe en una caja. Es un pequeño plan para perder la noción del tiempo contigo.</p>
+<div class="envelope" aria-hidden="true"><div class="seal">♡</div></div>
+<button onclick="openGift()">ABRIR MI REGALO ♡</button>
+<p class="hint">Una pista: haz hueco en la maleta.</p>
+</section>
+<section class="reveal" id="gift" hidden>
+<span class="label">¡Nos vamos de escapada!</span>
+<h1>Un finde en <em>Barcelona.</em></h1>
+<p class="description">Un fin de semana para nosotros. Una ciudad por descubrir, buenos momentos y una sorpresa que tiene banda sonora.</p>
+<div class="postcard"><span class="label">Nuestro próximo destino</span><h2>Hola,<br>Barcelona.</h2><p>Sin prisas. Sin rutina. Solo tú y yo.</p></div>
+<span class="label">Y además, tenemos entradas para...</span>
+<div class="ticket">
+<div class="ticket-main"><span class="label">Una noche de musical</span><h2 class="musical">MAMMA<br>MIA<span>!</span></h2>
+<p>Vamos a cantar, bailar y disfrutar de una noche inolvidable con la música de ABBA.</p>
+<div class="ticket-info"><div><small>DESTINO</small><strong>Barcelona</strong></div><div><small>ENTRADAS</small><strong>2 personas</strong></div><div><small>COMPAÑÍA</small><strong>Tú y yo</strong></div></div>
+</div>
+<div class="stub"><span>ENTRADA<br>REGALO</span><span class="heart">♥</span><span>TÚ + YO</span><div class="barcode"></div></div>
+</div>
+<h2 class="plan-title">Nuestro fin de semana</h2>
+<div class="plans">
+<div class="plan"><div class="emoji">☀️</div><h3>Descubrir Barcelona</h3><p>Pasear, descubrir rincones y disfrutar sin reloj.</p></div>
+<div class="plan"><div class="emoji">🎶</div><h3>Mamma Mia!</h3><p>La música, el teatro y tú sentada a mi lado.</p></div>
+<div class="plan"><div class="emoji">❤️</div><h3>Tiempo para nosotros</h3><p>Comer rico, reírnos mucho y crear nuevos recuerdos.</p></div>
+</div>
+<div class="letter"><span class="heart">♥</span><blockquote>No hay mejor plan que cualquier plan contigo. Y me hace muchísima ilusión compartir este contigo.</blockquote><p class="heart">Te quiero ♡</p><button onclick="resetGift()">VOLVER A LA SORPRESA</button></div>
+</section>
+</main>
+<script>
+function openGift(){document.getElementById('cover').hidden=true;document.getElementById('gift').hidden=false;window.scrollTo(0,0);celebrate()}
+function resetGift(){document.getElementById('gift').hidden=true;document.getElementById('cover').hidden=false;window.scrollTo(0,0)}
+function celebrate(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const colors=['#ab4651','#eec46b','#207b91','#8ab6a7'];
+for(let i=0;i<50;i++){
+const heart=document.createElement('span');
+heart.className='confetti';heart.textContent=i%2===0?'♥':'✦';heart.style.left=Math.random()*100+'vw';heart.style.color=colors[i%colors.length];heart.style.fontSize=12+Math.random()*18+'px';heart.style.animationDuration=2+Math.random()*3+'s';document.body.appendChild(heart);setTimeout(()=>heart.remove(),5500)
+}}
+</script>
+</body>
+</html>
